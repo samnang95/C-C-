@@ -1,0 +1,25 @@
+// Closures capture their defining scope.
+fn makeCounter() {
+    let count = 0;
+    return fn() {
+        count = count + 1;
+        return count;
+    };
+}
+
+let counter = makeCounter();
+counter();
+counter();
+print("counter() =", counter());
+
+let other = makeCounter();
+print("independent counter() =", other());
+
+fn compose(f, g) {
+    return fn(x) { return f(g(x)); };
+}
+
+let inc = fn(x) { return x + 1; };
+let double = fn(x) { return x * 2; };
+print("compose(inc, double)(5) =", compose(inc, double)(5));
+print("compose(double, inc)(5) =", compose(double, inc)(5));

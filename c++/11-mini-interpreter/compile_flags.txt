@@ -1,0 +1,10 @@
+-std=c++17
+-Wall
+-Wextra
+-Wpedantic
+-Isrc
+-Isrc/core
+-Isrc/lexer
+-Isrc/parser
+-Isrc/runtime
+-Isrc/ui

@@ -1,0 +1,21 @@
+// Recursive vs. iterative Fibonacci.
+fn fib(n) {
+    if (n < 2) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn fibIter(n) {
+    let a = 0;
+    let b = 1;
+    for (let i = 0; i < n; i = i + 1) {
+        let next = a + b;
+        a = b;
+        b = next;
+    }
+    return a;
+}
+
+let start = clock();
+print("fib(20) =", fib(20));
+print("fibIter(50) =", fibIter(50));
+print("elapsed (s):", floor((clock() - start) * 1000) / 1000);

@@ -1,0 +1,49 @@
+// Higher-order list helpers, an in-place sort, and FizzBuzz.
+fn map(list, f) {
+    let out = [];
+    for (let i = 0; i < len(list); i = i + 1) push(out, f(list[i]));
+    return out;
+}
+
+fn filter(list, keep) {
+    let out = [];
+    for (let i = 0; i < len(list); i = i + 1) {
+        if (keep(list[i])) push(out, list[i]);
+    }
+    return out;
+}
+
+fn reduce(list, f, acc) {
+    for (let i = 0; i < len(list); i = i + 1) acc = f(acc, list[i]);
+    return acc;
+}
+
+fn sort(list) {
+    let n = len(list);
+    for (let i = 0; i < n; i = i + 1) {
+        for (let j = 0; j < n - i - 1; j = j + 1) {
+            if (list[j] > list[j + 1]) {
+                let tmp = list[j];
+                list[j] = list[j + 1];
+                list[j + 1] = tmp;
+            }
+        }
+    }
+    return list;
+}
+
+let nums = range(1, 11);
+print("squares:", map(nums, fn(x) { return x * x; }));
+print("evens:", filter(nums, fn(x) { return x % 2 == 0; }));
+print("sum:", reduce(nums, fn(a, b) { return a + b; }, 0));
+print("sorted:", sort([5, 3, 9, 1, 7]));
+print("last:", nums[-1]);
+
+let words = [];
+for (let i = 1; i <= 15; i = i + 1) {
+    if (i % 15 == 0) push(words, "FizzBuzz");
+    else if (i % 3 == 0) push(words, "Fizz");
+    else if (i % 5 == 0) push(words, "Buzz");
+    else push(words, str(i));
+}
+print("fizzbuzz:", words);
